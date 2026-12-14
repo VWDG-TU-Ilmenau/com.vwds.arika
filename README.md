@@ -1,137 +1,127 @@
-# ARIKA: A Unity Package for Smartphone AR Avatar Representation with Inverse Kinematics
-Click to watch the video!
+# ARIKA: Smartphone AR Avatars with Inverse Kinematics
+
+[![Unity 6](https://img.shields.io/badge/Unity-6000.0-black?logo=unity)](https://unity.com/releases/unity-6)
+[![AR Foundation 6](https://img.shields.io/badge/AR%20Foundation-6.0-blue)](https://docs.unity3d.com/Packages/com.unity.xr.arfoundation@6.0/manual/index.html)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE.md)
+
+**ARIKA** is a Unity package that gives a smartphone AR user a full-body avatar, driven only by the phone they are holding. It is the research code behind ARIKA (ISMAR 2022), UniteXR (VRST 2023) and **DPIK** (ISMAR 2025 / Empathic Computing 2026).
+
 <p align="center">
-  <a href="https://www.youtube.com/watch?v=lm-q8eDso2Q">Watch Video</a>
+  <a href="https://www.youtube.com/watch?v=lm-q8eDso2Q">▶ Watch the video</a>
 </p>
 
-Research code for ARIKA (ISMAR 2022), UniteXR (VRST 2023), and DPIK (ISMAR 2025/EC 2026)
+The package contains two tracking techniques:
 
-## Reference
-### ARIKA (ISMAR 2022)
-E. Makled, F. Weidner and W. Broll, "Investigating User Embodiment of Inverse-Kinematic Avatars in Smartphone Augmented Reality," 2022 IEEE International Symposium on Mixed and Augmented Reality (ISMAR), Singapore, Singapore, 2022, pp. 666-675, doi: 10.1109/ISMAR55827.2022.00084.
+| | **ARIKA** (single-point IK) | **DPIK** (dual-point IK, "ARIKA 2") |
+|---|---|---|
+| Tracked input | Phone pose (back camera / world tracking) | Phone pose **and** the user's face (front camera) at the same time |
+| Hand | IK hand holds the phone | IK hand holds the phone |
+| Head | Looks at the phone | Rotation and facial expressions from face tracking |
+| Body position | Estimated from a fixed offset behind the phone | Placed under the tracked face |
+| Platforms | iOS (ARKit) and Android (ARCore) | iOS only (ARKit, device with TrueDepth camera and A12 chip or newer) |
 
-[Download Paper Here](http://mkld.me/wp-content/uploads/2022/11/ISMAR22__May_27th__Investigating_User_Embodiment_of_Inverse_Kinematic_Avatars_in_Handheld_Augmented_Reality.pdf)
+On top of tracking, ARIKA adds walking and strafing animations based on how fast the user moves, and gesture emotes (wave, beckon, thumbs up/down, pointing).
 
-BibTeX Reference:
+## Requirements
 
+- Unity **6000.0.22f1** or newer
+- AR Foundation **6.0.3**, ARKit XR Plugin **6.0.2**, ARCore XR Plugin **6.0.2** (installed automatically as dependencies)
+- An AR-capable phone. DPIK needs an iPhone or iPad that supports simultaneous world and face tracking.
+- Optional: the [Ready Player Me Unity SDK](https://github.com/readyplayerme) for the Ready Player Me and DPIK samples (see the note in the [wiki](https://github.com/VWDG-TU-Ilmenau/com.vwds.arika/wiki/Custom-Avatars-and-Ready-Player-Me))
+
+## Installation
+
+1. In Unity, open **Window → Package Manager**.
+2. Click **+ → Add package from git URL…**
+3. Paste:
+
+   ```
+   https://github.com/VWDG-TU-Ilmenau/com.vwds.arika.git
+   ```
+
+   To pin a release, add the tag, for example `https://github.com/VWDG-TU-Ilmenau/com.vwds.arika.git#2.0.3`.
+
+Or add it to `Packages/manifest.json`:
+
+```json
+{
+  "dependencies": {
+    "com.vwds.arika": "https://github.com/VWDG-TU-Ilmenau/com.vwds.arika.git#2.0.3"
+  }
+}
 ```
+
+Then enable the AR plug-in for your platform in **Project Settings → XR Plug-in Management** (ARKit for iOS, ARCore for Android).
+
+## Quick start (ARIKA)
+
+1. In the Package Manager, select **ARIKA → Samples** and import **ARIKA Sample**.
+2. Open `Samples/ARIKA/<version>/ARIKA Sample/Scenes/SampleScene.unity`.
+3. Build to your phone, move around, and watch the avatar follow you.
+
+To add ARIKA to your own scene, drag **`Packages/ARIKA/Runtime/Prefabs/ARIKA Avatar.prefab`** into a scene that has an AR Session and an XR Origin. The prefab's `PhoneModel` finds the AR camera by itself. Full walkthrough: [Using ARIKA](https://github.com/VWDG-TU-Ilmenau/com.vwds.arika/wiki/Using-ARIKA).
+
+## Quick start (DPIK)
+
+1. Import the **ARIKA 2 - Face Sample** (and the Ready Player Me SDK).
+2. Open `ARIKA2 RPM.unity`, switch the build target to **iOS**, and build to a supported iPhone.
+
+DPIK needs a few more wiring steps (face manager, camera, world anchor). See [Using DPIK](https://github.com/VWDG-TU-Ilmenau/com.vwds.arika/wiki/Using-DPIK).
+
+## Samples
+
+| Sample | What it shows |
+|---|---|
+| **ARIKA Sample** | Minimal scene with the Y Bot ARIKA avatar following the phone |
+| **Ready Player Me Sample** | ARIKA driving an avatar loaded at runtime with `ArikaRpmAvatarLoader` |
+| **ARIKA 2 - Face Sample** | DPIK: phone IK plus ARKit face tracking and blend shapes on a Ready Player Me avatar |
+
+## Documentation
+
+The full documentation is in the **[wiki](https://github.com/VWDG-TU-Ilmenau/com.vwds.arika/wiki)**:
+
+- [Installation](https://github.com/VWDG-TU-Ilmenau/com.vwds.arika/wiki/Installation)
+- [How ARIKA works](https://github.com/VWDG-TU-Ilmenau/com.vwds.arika/wiki/How-It-Works)
+- [Using ARIKA](https://github.com/VWDG-TU-Ilmenau/com.vwds.arika/wiki/Using-ARIKA)
+- [Using DPIK](https://github.com/VWDG-TU-Ilmenau/com.vwds.arika/wiki/Using-DPIK)
+- [Emotes and gestures](https://github.com/VWDG-TU-Ilmenau/com.vwds.arika/wiki/Emotes-and-Gestures)
+- [Custom avatars and Ready Player Me](https://github.com/VWDG-TU-Ilmenau/com.vwds.arika/wiki/Custom-Avatars-and-Ready-Player-Me)
+- [Component reference](https://github.com/VWDG-TU-Ilmenau/com.vwds.arika/wiki/Component-Reference)
+- [Troubleshooting](https://github.com/VWDG-TU-Ilmenau/com.vwds.arika/wiki/Troubleshooting)
+- [Publications](https://github.com/VWDG-TU-Ilmenau/com.vwds.arika/wiki/Publications)
+
+## Citing
+
+If you use ARIKA or DPIK in your research, please cite the matching paper. All papers and BibTeX entries are on the [Publications](https://github.com/VWDG-TU-Ilmenau/com.vwds.arika/wiki/Publications) page.
+
+**ARIKA**
+
+```bibtex
 @INPROCEEDINGS{9995369,
   author={Makled, Elhassan and Weidner, Florian and Broll, Wolfgang},
-  booktitle={2022 IEEE International Symposium on Mixed and Augmented Reality (ISMAR)}, 
-  title={Investigating User Embodiment of Inverse-Kinematic Avatars in Smartphone Augmented Reality}, 
+  booktitle={2022 IEEE International Symposium on Mixed and Augmented Reality (ISMAR)},
+  title={Investigating User Embodiment of Inverse-Kinematic Avatars in Smartphone Augmented Reality},
   year={2022},
-  volume={},
-  number={},
   pages={666-675},
   doi={10.1109/ISMAR55827.2022.00084}
 }
 ```
-### UniteXR (VRST 2023)
-Ephraim Schott, Elhassan Belal Makled, Tony Jan Zoeppig, Sebastian Muehlhaus, Florian Weidner, Wolfgang Broll, and Bernd Froehlich. 2023. UniteXR: Joint Exploration of a Real-World Museum and its Digital Twin. In Proceedings of the 29th ACM Symposium on Virtual Reality Software and Technology (VRST '23). Association for Computing Machinery, New York, NY, USA, Article 25, 1–10. https://doi.org/10.1145/3611659.3615708
 
-[Download Paper Here](https://dl.acm.org/doi/10.1145/3611659.3615708)
+**DPIK**
 
-BibTex Reference:
-
-```
-@inproceedings{10.1145/3611659.3615708,
-  author = {Schott, Ephraim and Makled, Elhassan Belal and Zoeppig, Tony Jan and Muehlhaus, Sebastian and Weidner, Florian and Broll, Wolfgang and Froehlich, Bernd},
-  title = {UniteXR: Joint Exploration of a Real-World Museum and Its Digital Twin},
-  year = {2023},
-  isbn = {9798400703287},
-  publisher = {Association for Computing Machinery},
-  address = {New York, NY, USA},
-  url = {https://doi.org/10.1145/3611659.3615708},
-  doi = {10.1145/3611659.3615708},
-  abstract = {The combination of smartphone Augmented Reality (AR) and Virtual Reality (VR) makes it possible for on-site and remote users to simultaneously explore a physical space and its digital twin through an asymmetric Collaborative Virtual Environment (CVE). In this paper, we investigate two spatial awareness visualizations to enable joint exploration of a space for dyads consisting of a smartphone AR user and a head-mounted display VR user. Our study revealed that both, a mini-map-based method and an egocentric compass method with a path visualization, enabled the on-site visitors to locate and follow a virtual companion reliably and quickly. Furthermore, the embodiment of the AR user by an inverse kinematics avatar allowed the use of natural gestures such as pointing and waving which was preferred over text messages by the participants of our study. In an expert review in a museum and its digital twin we observed an overall high social presence for on-site AR and remote VR visitors and found that the visualizations and the avatar embodiment successfully facilitated their communication and collaboration.},
-  booktitle = {Proceedings of the 29th ACM Symposium on Virtual Reality Software and Technology},
-  articleno = {25},
-  numpages = {10},
-  keywords = {digital twin, cross-device collaboration, asymmetric exploration, virtual reality, smartphone augmented reality, mixed reality},
-  location = {Christchurch, New Zealand},
-  series = {VRST '23}
-}
-```
-### ARIKA Behavioral Realism Evaluation (CW 2024)
-E. Makled, C. Gerhardt, T. Schwandt, F. Weidner and W. Broll, "Investigating Behavioral Realism of Single-Point IK Animated Avatars of Others in AR and VR," 2024 International Conference on Cyberworlds (CW), Kofu, Japan, 2024, pp. 1-8, doi: 10.1109/CW64301.2024.00010.
-
-[Download Paper Here](https://ieeexplore.ieee.org/document/10918246)
-
-BibTeX Reference:
-
-```
-@INPROCEEDINGS{10918246,
-  author={Makled, ElHassan and Gerhardt, Christoph and Schwandt, Tobias and Weidner, Florian and Broll, Wolfgang},
-  booktitle={2024 International Conference on Cyberworlds (CW)}, 
-  title={Investigating Behavioral Realism of Single-Point IK Animated Avatars of Others in AR and VR}, 
-  year={2024},
-  volume={},
-  number={},
-  pages={1-8},
-  keywords={Visualization;Tracking;Avatars;Immersive experience;Animation;Motion capture;Virtual and augmented reality;tracking;animation},
-  doi={10.1109/CW64301.2024.00010}
-}
-```
-
-### ARIKA Behavioral Realism Evaluation (TVC 2025)
-Makled, E., Gerhardt, C., Schwandt, T. et al. Evaluating behavioral realism in AR and VR: a comparison of single-point IK and full-body motion capture virtual humans. Vis Comput 41, 11721–11733 (2025). https://doi.org/10.1007/s00371-025-03934-5
-
-[Download Paper Here](hhttps://link.springer.com/article/10.1007/s00371-025-03934-5)
-
-BibTeX Reference:
-
-```
-@article{makled2025evaluating,
-  title={Evaluating behavioral realism in AR and VR: a comparison of single-point IK and full-body motion capture virtual humans: E. Makled et al.},
-  author={Makled, Elhassan and Gerhardt, Christoph and Schwandt, Tobias and Weidner, Florian and Broll, Wolfgang},
-  journal={The Visual Computer},
-  pages={1--13},
-  year={2025},
-  publisher={Springer}
-}
-```
-
-### DPIK (ISMAR 2025)
-E. Makled and W. Broll, "DPIK: User Embodiment of Dual-Point Tracked Avatars Using Hand IK and Face Tracking for Smartphone AR Users," 2025 IEEE International Symposium on Mixed and Augmented Reality (ISMAR), Daejeon, Korea, Republic of, 2025, pp. 921-931, doi: 10.1109/ISMAR67309.2025.00100.
-
-[Download Paper Here](https://www.researchgate.net/profile/Elhassan-Makled/publication/397520820_DPIK_User_Embodiment_of_Dual-Point_Tracked_Avatars_Using_Hand_IK_and_Face_Tracking_for_Smartphone_AR_Users/links/6914770259a35304d899a570/DPIK-User-Embodiment-of-Dual-Point-Tracked-Avatars-Using-Hand-IK-and-Face-Tracking-for-Smartphone-AR-Users.pdf?origin=profileOverview&_tp=eyJjb250ZXh0Ijp7InBhZ2UiOiJwcm9maWxlIiwicHJldmlvdXNQYWdlIjoicHVibGljYXRpb24iLCJwb3NpdGlvbiI6InBhZ2VDb250ZW50In19)
-
-BibTeX Reference:
-
-```
+```bibtex
 @INPROCEEDINGS{11220382,
   author={Makled, Elhassan and Broll, Wolfgang},
-  booktitle={2025 IEEE International Symposium on Mixed and Augmented Reality (ISMAR)}, 
-  title={DPIK: User Embodiment of Dual-Point Tracked Avatars Using Hand IK and Face Tracking for Smartphone AR Users}, 
+  booktitle={2025 IEEE International Symposium on Mixed and Augmented Reality (ISMAR)},
+  title={DPIK: User Embodiment of Dual-Point Tracked Avatars Using Hand IK and Face Tracking for Smartphone AR Users},
   year={2025},
-  volume={},
-  number={},
   pages={921-931},
-  keywords={Hands;Measurement units;Tracking;Avatars;System performance;Particle measurements;User experience;Faces;Augmented reality;Pragmatics;User Embodiment;Tracking fidelity;Virtual reality;Augmented reality;User study},
   doi={10.1109/ISMAR67309.2025.00100}
-  }
-
-```
-
-### DPIK (EC 2026)
-Makled E, Broll W. Towards embodied smartphone AR: Improving avatar tracking accuracy via face tracking and hand IK on smartphones. Empath Comput. 2026;2:202625. https://doi.org/10.70401/ec.2026.0025
-
-[Download Paper Here](https://www.sciexplor.com/web/view/download?file=https://oss.sciexplor.com/manuscript/1188/publish/EC_202625.pdf)
-
-BibTex Reference:
-
-```
-@Article{ec.2026.0025,
-AUTHOR = {Makled, Elhassan, Broll, Wolfgang},
-TITLE = {Towards embodied smartphone AR: Improving avatar tracking accuracy via face tracking and hand IK on smartphones},
-JOURNAL = {Empath Comput},
-VOLUME = {2},
-YEAR = {2026},
-NUMBER = {3},
-ARTICLE-NUMBER = {202625},
-URL = {http://www.sciexplor.com/articles/ec.2026.0025.html},
-ISSN = {3106-8065},
-ABSTRACT = {Aims: Smartphone augmented reality (AR) enables social applications, but single-point inverse kinematics (IK) avatar tracking limits pose expressiveness and introduces positional errors. We introduce dual-point IK (DPIK), a dual-point tracking system combining hand IK with face tracking, and evaluate whether it improves tracking accuracy, embodiment, and user experience over single-point IK.Methods: DPIK uses the front and back cameras of ARKit to track the face of the user and hand/device pose, driving avatar hand IK and hip/head positioning. In a within-subjects study (N = 20), we compared DPIK against our prior single-point IK system (ARIKA) and full-body motion capture (ground truth) across positional/rotational accuracy, embodiment, and user experience. We also examined temporal drift in tracking error and Spearman correlations between error and embodiment/user experience scores.Results: DPIK significantly outperformed ARIKA in positional accuracy for 18 of 19 joints and reduced head rotational error by over 9°. A temporal drift analysis found that neither ARIKA nor DPIK exhibited statistically significant growth in positional error over time. DPIK received significantly higher overall user experience ratings than ARIKA. Embodiment differences were not statistically significant, though effect sizes were moderate-to-large. Exploratory correlations suggested lower DPIK embodiment scores for Acceptance and Control with higher positional error, but these did not survive multiple-comparison correction; positional error did not predict user experience ratings for either technique.Conclusion: DPIK improves tracking accuracy and user experience over ARIKA, with tracking fidelity selectively shaping embodiment rather than overall user experience, highlighting a distinction between perceptual ownership and holistic evaluation of smartphone AR avatar systems.},
-DOI = {10.70401/ec.2026.0025} 
 }
 ```
+
+## License
+
+MIT. See [LICENSE.md](LICENSE.md).
+
+Developed by the [Virtual Worlds and Digital Games Group](https://www.tu-ilmenau.de/en/university/departments/department-of-economic-sciences-and-media/profile/institutes-and-groups/group-virtual-worlds-and-digital-games-group), Technische Universität Ilmenau.
