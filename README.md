@@ -4,7 +4,7 @@ Click to watch the video!
   <a href="https://www.youtube.com/watch?v=lm-q8eDso2Q">Watch Video</a>
 </p>
 
-Research code for ARIKA (ISMAR 2022) and UniteXR (VRST 2023)
+Research code for ARIKA (ISMAR 2022), UniteXR (VRST 2023), and DPIK (ISMAR 2025/EC 2026)
 
 ## Reference
 ### ARIKA (ISMAR 2022)
@@ -111,4 +111,27 @@ BibTeX Reference:
   doi={10.1109/ISMAR67309.2025.00100}
   }
 
+```
+
+### DPIK (EC 2026)
+Makled E, Broll W. Towards embodied smartphone AR: Improving avatar tracking accuracy via face tracking and hand IK on smartphones. Empath Comput. 2026;2:202625. https://doi.org/10.70401/ec.2026.0025
+
+[Download Paper Here](https://www.sciexplor.com/web/view/download?file=https://oss.sciexplor.com/manuscript/1188/publish/EC_202625.pdf)
+
+BibTex Reference:
+
+```
+@Article{ec.2026.0025,
+AUTHOR = {Makled, Elhassan, Broll, Wolfgang},
+TITLE = {Towards embodied smartphone AR: Improving avatar tracking accuracy via face tracking and hand IK on smartphones},
+JOURNAL = {Empath Comput},
+VOLUME = {2},
+YEAR = {2026},
+NUMBER = {3},
+ARTICLE-NUMBER = {202625},
+URL = {http://www.sciexplor.com/articles/ec.2026.0025.html},
+ISSN = {3106-8065},
+ABSTRACT = {Aims: Smartphone augmented reality (AR) enables social applications, but single-point inverse kinematics (IK) avatar tracking limits pose expressiveness and introduces positional errors. We introduce dual-point IK (DPIK), a dual-point tracking system combining hand IK with face tracking, and evaluate whether it improves tracking accuracy, embodiment, and user experience over single-point IK.Methods: DPIK uses the front and back cameras of ARKit to track the face of the user and hand/device pose, driving avatar hand IK and hip/head positioning. In a within-subjects study (N = 20), we compared DPIK against our prior single-point IK system (ARIKA) and full-body motion capture (ground truth) across positional/rotational accuracy, embodiment, and user experience. We also examined temporal drift in tracking error and Spearman correlations between error and embodiment/user experience scores.Results: DPIK significantly outperformed ARIKA in positional accuracy for 18 of 19 joints and reduced head rotational error by over 9°. A temporal drift analysis found that neither ARIKA nor DPIK exhibited statistically significant growth in positional error over time. DPIK received significantly higher overall user experience ratings than ARIKA. Embodiment differences were not statistically significant, though effect sizes were moderate-to-large. Exploratory correlations suggested lower DPIK embodiment scores for Acceptance and Control with higher positional error, but these did not survive multiple-comparison correction; positional error did not predict user experience ratings for either technique.Conclusion: DPIK improves tracking accuracy and user experience over ARIKA, with tracking fidelity selectively shaping embodiment rather than overall user experience, highlighting a distinction between perceptual ownership and holistic evaluation of smartphone AR avatar systems.},
+DOI = {10.70401/ec.2026.0025} 
+}
 ```
